@@ -40,7 +40,7 @@
 
           <div class="about-footer">
             <p>一款经典休闲打地鼠游戏，挑战你的反应速度！</p>
-            <p class="copyright">© 2024 鼠出没 All Rights Reserved</p>
+            <p class="copyright">© 2026 鼠出没 All Rights Reserved</p>
           </div>
         </div>
       </div>

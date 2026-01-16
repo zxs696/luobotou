@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { ElMessage } from 'element-plus'
+import message from './message'
 import { useUserStore } from '../stores/user'
 
 const request = axios.create({
@@ -53,7 +53,7 @@ request.interceptors.response.use(
       if (originalRequest.url.includes('/api/auth/refresh')) {
         const userStore = useUserStore()
         userStore.logout()
-        ElMessage.error('登录已过期，请重新登录')
+        message.error('登录已过期，请重新登录')
         window.location.href = '/'
         return Promise.reject(error)
       }
@@ -74,7 +74,7 @@ request.interceptors.response.use(
           isRefreshing = false
           const userStore = useUserStore()
           userStore.logout()
-          ElMessage.error('登录已过期，请重新登录')
+          message.error('登录已过期，请重新登录')
           window.location.href = '/'
           return Promise.reject(refreshError)
         }

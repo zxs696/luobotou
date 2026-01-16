@@ -425,7 +425,8 @@ import { useUserStore } from '../stores/user'
 import { getUserInfo, updateUserInfo, updatePassword as updatePasswordApi, deleteUser } from '../api/auth'
 import { getGameHistory, getGameHistoryCount } from '../api/game'
 import { uploadAvatar } from '../api/upload'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessageBox } from 'element-plus'
+import message from '../utils/message'
 import { 
   User, Setting, Lock, Clock, Edit, Camera, Trophy, Star, Medal, 
   Check, Key, Iphone, Message, Monitor, Phone, Menu, Operation, WarningFilled
@@ -554,11 +555,11 @@ async function saveUserInfo() {
   saving.value = true
   try {
     await updateUserInfo(editForm.value)
-    ElMessage.success('资料更新成功')
+    message.success('资料更新成功')
     showEditDialog.value = false
     await loadUserInfo()
   } catch (error) {
-    ElMessage.error(error.message || '更新失败')
+    message.error(error.message || '更新失败')
   } finally {
     saving.value = false
   }
@@ -566,14 +567,14 @@ async function saveUserInfo() {
 
 async function changePassword() {
   if (passwordForm.value.newPassword !== passwordForm.value.confirmPassword) {
-    ElMessage.error('两次输入的密码不一致')
+    message.error('两次输入的密码不一致')
     return
   }
 
   changingPassword.value = true
   try {
     await updatePasswordApi(passwordForm.value.oldPassword, passwordForm.value.newPassword)
-    ElMessage.success('密码修改成功')
+    message.success('密码修改成功')
     showPasswordDialog.value = false
     passwordForm.value = {
       oldPassword: '',
@@ -581,7 +582,7 @@ async function changePassword() {
       confirmPassword: ''
     }
   } catch (error) {
-    ElMessage.error(error.message || '修改失败')
+    message.error(error.message || '修改失败')
   } finally {
     changingPassword.value = false
   }
@@ -593,11 +594,11 @@ function beforeAvatarUpload(file) {
   const isLt2M = file.size / 1024 / 1024 < 2
 
   if (!isImage) {
-    ElMessage.error('只能上传图片文件！')
+    message.error('只能上传图片文件！')
     return false
   }
   if (!isLt2M) {
-    ElMessage.error('图片大小不能超过 2MB！')
+    message.error('图片大小不能超过 2MB！')
     return false
   }
   return true
@@ -609,13 +610,13 @@ async function handleAvatarUpload({ file }) {
     const avatarUrl = await uploadAvatar(file)
     // 只更新头像字段
     await updateUserInfo({ avatar: avatarUrl })
-    ElMessage.success('🎉 头像上传成功！')
+    message.success('🎉 头像上传成功！')
     // 重新加载用户信息
     await loadUserInfo()
     // 同步更新 store 中的用户信息
     await userStore.fetchUserInfo()
   } catch (error) {
-    ElMessage.error(error.message || '头像上传失败')
+    message.error(error.message || '头像上传失败')
   }
 }
 
@@ -624,7 +625,7 @@ async function handleDeleteUser() {
   deleting.value = true
   try {
     await deleteUser()
-    ElMessage.success('账户已注销成功')
+    message.success('账户已注销成功')
     showDeleteDialog.value = false
     
     // 使用 userStore.logout() 清除用户状态和token
@@ -635,7 +636,7 @@ async function handleDeleteUser() {
       router.push('/')
     }, 500)
   } catch (error) {
-    ElMessage.error(error.message || '注销失败，请重试')
+    message.error(error.message || '注销失败，请重试')
   } finally {
     deleting.value = false
   }

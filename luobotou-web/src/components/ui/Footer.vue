@@ -1,7 +1,7 @@
 <template>
   <div class="footer">
     <div class="footer-content">
-      <p>&copy; 2024 鼠出没游戏. All rights reserved.</p>
+      <p>&copy; 2026 鼠出没游戏. All rights reserved.</p>
       <p>基于 Vue 3 + Spring Boot 构建</p>
     </div>
   </div>

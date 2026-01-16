@@ -50,7 +50,8 @@ import { useUserStore } from '../../stores/user'
 import { useAuthStore } from '../../stores/auth'
 import { useConfigStore } from '../../stores/config'
 import { useRouter, useRoute } from 'vue-router'
-import { ElMessageBox, ElMessage } from 'element-plus'
+import { ElMessageBox } from 'element-plus'
+import message from '../../utils/message'
 import { Headset, MuteNotification } from '@element-plus/icons-vue'
 import { computed, ref } from 'vue'
 import AuthModal from '../common/AuthModal.vue'
@@ -190,7 +191,7 @@ function handleCommand(command) {
       lockScroll: false
     }).then(async () => {
       await userStore.logout()
-      ElMessage.success('已退出登录，欢迎下次再来！')
+      message.success('已退出登录，欢迎下次再来！')
       router.push('/')
     }).catch(() => {})
   }

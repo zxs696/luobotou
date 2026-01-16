@@ -178,7 +178,7 @@
 import { ref, reactive, watch } from 'vue'
 import { useUserStore } from '../../stores/user'
 import { useAuthStore } from '../../stores/auth'
-import { ElMessage } from 'element-plus'
+import message from '../../utils/message'
 
 const emit = defineEmits(['success'])
 
@@ -276,11 +276,11 @@ async function handleLogin() {
       try {
         const response = await userStore.login(loginForm.username, loginForm.password)
         const nickname = response.nickname || loginForm.username
-        ElMessage.success(`欢迎回来，${nickname}！`)
+        message.success(`欢迎回来，${nickname}！`)
         visible.value = false
         emit('success')
       } catch (error) {
-        ElMessage.error(error.message || '登录失败，请检查用户名和密码')
+        message.error(error.message || '登录失败，请检查用户名和密码')
       } finally {
         loading.value = false
       }
@@ -301,11 +301,11 @@ async function handleRegister() {
           nickname: registerForm.nickname || registerForm.username,
           email: registerForm.email
         })
-        ElMessage.success('🎉 注册成功！现在可以登录了')
+        message.success('🎉 注册成功！现在可以登录了')
         isLogin.value = true
         registerFormRef.value.resetFields()
       } catch (error) {
-        ElMessage.error(error.message || '注册失败，请稍后重试')
+        message.error(error.message || '注册失败，请稍后重试')
       } finally {
         loading.value = false
       }

@@ -163,7 +163,8 @@ import { useGameStore } from '../stores/game'
 import { useConfigStore } from '../stores/config'
 import { useUserStore } from '../stores/user'
 import { submitScore, updateGameConfig, getGameConfig } from '../api/game'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessageBox } from 'element-plus'
+import message from '../utils/message'
 import { Setting } from '@element-plus/icons-vue'
 import Header from '../components/ui/Header.vue'
 import Footer from '../components/ui/Footer.vue'
@@ -261,10 +262,10 @@ async function endGame(manual = true) {
         startedAt: gameStore.actualStartTime,
         endedAt: gameStore.actualEndTime
       })
-      ElMessage.success('分数已提交')
+      message.success('分数已提交')
     } catch (action) {
       if (action === 'cancel') {
-        ElMessage.info('已取消保存')
+        message.info('已取消保存')
       } else {
         console.error('提交分数失败', action)
       }
@@ -300,7 +301,7 @@ async function saveSettings() {
         hitsoundEnabled: configStore.soundEnabled ? 1 : 0,
         bgmEnabled: configStore.musicEnabled ? 1 : 0
       })
-      ElMessage.success('设置已保存')
+      message.success('设置已保存')
     } catch (error) {
       console.error('保存设置失败', error)
     }
